@@ -1,0 +1,20 @@
+{
+  "name": "rekap-penjualan-batik",
+  "version": "2.0.0",
+  "description": "Aplikasi rekap penjualan batik dengan Node.js + Express + ExcelJS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "keywords": ["batik", "penjualan", "rekap", "excel"],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rekap Penjualan Batik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Dekorasi background -->
+  <div class="bg-texture"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+
+  <!-- ═══════════════════════════════════════════════════
+       HEADER / NAVBAR
+       Logo otomatis muncul jika file public/assets/logo.png ada.
+       Jika tidak ada, tampil fallback icon emoji 🎨
+  ══════════════════════════════════════════════════════ -->
+  <header class="header">
+    <div class="header-inner">
+
+      <!-- Brand / Logo -->
+      <div class="header-brand">
+        <!-- Wrapper logo — script.js akan mengatur isi ini -->
+        <div class="brand-logo-wrap" id="brand-logo-wrap">
+          <!-- Placeholder default (ditampilkan saat logo.png belum ada) -->
+          <div class="brand-icon-default" id="brand-icon-default">🎨</div>
+          <!-- Elemen img (disembunyikan dulu, akan ditampilkan jika logo.png berhasil load) -->
+          <img
+            src="assets/logo.png"
+            alt="Logo Toko"
+            class="brand-logo-img"
+            id="brand-logo-img"
+            style="display:none"
+          />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">BATIK ENI</span>
+          <span class="brand-sub">Point of Sale</span>
+        </div>
+      </div>
+
+      <!-- Stat mini di header -->
+      <div class="header-stats-mini">
+        <div class="stat-chip">
+          <span class="chip-label">Transaksi</span>
+          <span class="chip-value" id="header-total-trx">0</span>
+        </div>
+        <div class="stat-chip accent">
+          <span class="chip-label">Omzet</span>
+          <span class="chip-value" id="header-omzet">Rp 0</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════════════════ -->
+  <main class="main-container">
+
+    <!-- Stats Cards -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <div class="stat-body">
+          <div class="stat-label">Total Transaksi</div>
+          <div class="stat-value" id="stat-trx">0</div>
+        </div>
+        <div class="stat-trend" id="stat-trx-trend"></div>
+      </div>
+
+      <div class="stat-card gold">
+        <div class="stat-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div class="stat-body">
+          <div class="stat-label">Total Omzet</div>
+          <div class="stat-value" id="stat-omzet">Rp 0</div>
+        </div>
+      </div>
+
+      <div class="stat-card teal">
+        <div class="stat-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        </div>
+        <div class="stat-body">
+          <div class="stat-label">Produk Tersedia</div>
+          <!-- Nilai diisi otomatis dari array products di script.js -->
+          <div class="stat-value" id="stat-produk">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid: Form + Tabel -->
+    <div class="content-grid">
+
+      <!-- ── Form Panel ── -->
+      <div class="panel form-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="panel-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            </span>
+            Transaksi Baru
+          </div>
+        </div>
+
+        <div class="form-body">
+
+          <!-- Nama Pembeli -->
+          <div class="field-group">
+            <label class="field-label" for="nama">Nama Pembeli</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <input
+                type="text"
+                id="nama"
+                class="field-input"
+                placeholder="Masukkan nama pembeli..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <!-- Produk — opsi diisi dinamis oleh script.js dari array products -->
+          <div class="field-group">
+            <label class="field-label" for="produk">Pilih Produk</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z"/></svg>
+              </span>
+              <!-- Dropdown dikosongkan di sini — script.js yang mengisinya -->
+              <select id="produk" class="field-input field-select">
+                <option value="">Memuat produk...</option>
+              </select>
+              <span class="select-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Harga — otomatis berubah saat produk dipilih -->
+          <div class="field-group">
+            <label class="field-label">Harga Satuan</label>
+            <div class="price-display" id="price-display">
+              <span class="price-placeholder">Pilih produk untuk melihat harga</span>
+            </div>
+          </div>
+
+          <!-- Tanggal & waktu realtime -->
+          <div class="field-group">
+            <label class="field-label">Tanggal & Waktu</label>
+            <div class="datetime-display" id="datetime-display">—</div>
+          </div>
+
+          <!-- Tombol Simpan -->
+          <button class="btn-submit" id="btn-submit" onclick="saveTransaction()">
+            <span class="btn-text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:18px;height:18px"><path d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+              Simpan Transaksi
+            </span>
+            <div class="btn-loader" style="display:none">
+              <div class="spinner"></div>
+              <span>Menyimpan...</span>
+            </div>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- ── Tabel Panel ── -->
+      <div class="panel table-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="panel-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </span>
+            Riwayat Transaksi
+          </div>
+          <div class="panel-actions">
+            <div class="search-wrapper">
+              <span class="search-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              </span>
+              <input
+                type="text"
+                id="search-input"
+                class="search-input"
+                placeholder="Cari transaksi..."
+                oninput="searchTransactions(this.value)"
+              />
+            </div>
+            <button class="btn-export" onclick="exportExcel()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Export Excel
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table" id="data-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Pembeli</th>
+                <th>Produk</th>
+                <th>Harga</th>
+                <th>Tanggal</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <tr class="empty-row" id="empty-row">
+                <td colspan="5">
+                  <div class="empty-state">
+                    <div class="empty-icon">🎨</div>
+                    <div class="empty-text">Belum ada transaksi</div>
+                    <div class="empty-sub">Tambahkan transaksi pertama Anda</div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast" id="toast">
+    <span class="toast-icon" id="toast-icon"></span>
+    <span class="toast-msg" id="toast-msg">Berhasil!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
